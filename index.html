@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="vi" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profile Cá Nhân</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      font-family: 'Poppins', sans-serif;
+      scroll-behavior: smooth;
+    }
+    
+    .gradient-bg {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 75%, #00f2fe 100%);
+      background-size: 400% 400%;
+      animation: gradientShift 15s ease infinite;
+    }
+    
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    
+    .glass-card {
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(20px);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    }
+    
+    .profile-image-container {
+      position: relative;
+      animation: float 6s ease-in-out infinite;
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-20px); }
+    }
+    
+    .profile-image {
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 6px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 20px 60px rgba(102, 126, 234, 0.6),
+                  0 0 0 0 rgba(102, 126, 234, 0.4);
+      animation: pulse-ring 2s ease-in-out infinite;
+    }
+    
+    @keyframes pulse-ring {
+      0% { box-shadow: 0 20px 60px rgba(102, 126, 234, 0.6), 0 0 0 0 rgba(102, 126, 234, 0.4); }
+      50% { box-shadow: 0 20px 60px rgba(102, 126, 234, 0.6), 0 0 0 20px rgba(102, 126, 234, 0); }
+      100% { box-shadow: 0 20px 60px rgba(102, 126, 234, 0.6), 0 0 0 0 rgba(102, 126, 234, 0); }
+    }
+    
+    .section-card {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    
+    .section-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    }
+    
+    .btn-primary {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s;
+    }
+    
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+    
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 30px rgba(102, 126, 234, 0.4);
+    }
+    
+    .skill-bar {
+      height: 8px;
+      background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+      border-radius: 10px;
+      transition: width 1.5s ease-out;
+    }
+    
+    .project-card {
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+    
+    .project-card:hover {
+      transform: translateY(-10px) scale(1.02);
+    }
+    
+    .fade-in-up {
+      animation: fadeInUp 0.8s ease-out forwards;
+      opacity: 0;
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.4s; }
+    .stagger-5 { animation-delay: 0.5s; }
+    
+    .particles {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      pointer-events: none;
+    }
+    
+    .particle {
+      position: absolute;
+      width: 4px;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 50%;
+      animation: particleFloat 20s linear infinite;
+    }
+    
+    @keyframes particleFloat {
+      0% {
+        transform: translateY(100%) translateX(0) rotate(0deg);
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100%) translateX(100px) rotate(360deg);
+        opacity: 0;
+      }
+    }
+    
+    .timeline-dot {
+      width: 16px;
+      height: 16px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      border-radius: 50%;
+      border: 4px solid white;
+      box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.2);
+    }
+    
+    .input-field {
+      transition: all 0.3s ease;
+    }
+    
+    .input-field:focus {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.2);
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+  <script src="/_sdk/data_sdk.js" type="text/javascript"></script>
+ </head>
+ <body class="h-full">
+  <div id="app-container" class="h-full w-full gradient-bg overflow-auto relative"><!-- Particles Background -->
+   <div class="particles">
+    <div class="particle" style="left: 10%; animation-delay: 0s;"></div>
+    <div class="particle" style="left: 20%; animation-delay: 2s;"></div>
+    <div class="particle" style="left: 30%; animation-delay: 4s;"></div>
+    <div class="particle" style="left: 40%; animation-delay: 6s;"></div>
+    <div class="particle" style="left: 50%; animation-delay: 8s;"></div>
+    <div class="particle" style="left: 60%; animation-delay: 10s;"></div>
+    <div class="particle" style="left: 70%; animation-delay: 12s;"></div>
+    <div class="particle" style="left: 80%; animation-delay: 14s;"></div>
+    <div class="particle" style="left: 90%; animation-delay: 16s;"></div>
+   </div>
+   <div class="min-h-full relative z-10 py-12 px-4 sm:px-6 lg:px-8"><!-- Hero Section -->
+    <section class="max-w-6xl mx-auto mb-16">
+     <div class="glass-card rounded-3xl p-8 sm:p-12 text-center fade-in-up stagger-1">
+      <div class="profile-image-container inline-block mb-8"><img id="profile-img" src="https://ui-avatars.com/api/?name=Lam+Minh+Triet&amp;size=200&amp;background=667eea&amp;color=fff&amp;bold=true&amp;font-size=0.4" alt="Profile" class="profile-image" loading="lazy" onerror="this.style.background='linear-gradient(135deg, #667eea 0%, #764ba2 100%)'; this.alt='Avatar';">
+      </div>
+      <h1 id="display-name" class="text-4xl sm:text-5xl lg:text-6xl font-bold text-gray-900 mb-4">Lâm Minh Triết</h1>
+      <p id="display-title" class="text-xl sm:text-2xl lg:text-3xl font-semibold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-4">Thực Tập Sinh C# • IT Developer</p>
+      <p id="display-tagline" class="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto mb-8">Turning ideas into elegant code solutions ✨</p>
+      <div class="flex flex-wrap justify-center gap-4"><a id="cv-download-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-primary text-white px-8 py-4 rounded-2xl font-semibold text-lg inline-flex items-center gap-3 shadow-xl">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+        </svg> Download CV </a> <a href="#contact" class="bg-white text-purple-600 px-8 py-4 rounded-2xl font-semibold text-lg inline-flex items-center gap-3 shadow-xl hover:shadow-2xl transition-all duration-300 hover:-translate-y-1 border-2 border-purple-200">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+        </svg> Liên Hệ </a>
+      </div>
+     </div>
+    </section><!-- About Section -->
+    <section class="max-w-6xl mx-auto mb-16 fade-in-up stagger-2">
+     <div class="glass-card rounded-3xl p-8 sm:p-12 section-card">
+      <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-8 flex items-center gap-4"><span class="text-5xl">👋</span> Về Tôi</h2>
+      <p id="display-about" class="text-gray-700 text-base sm:text-lg leading-relaxed mb-6">Xin chào! Tôi là sinh viên năm cuối ngành Công nghệ Thông tin tại Đại học Nam Cần Thơ với học bổng toàn phần. Với niềm đam mê mãnh liệt về công nghệ và lập trình, tôi luôn tìm kiếm cơ hội để học hỏi và phát triển kỹ năng của mình. Tôi có kinh nghiệm làm việc với ASP.NET Core, C#, và SQL Server qua các dự án thực tế.</p>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+       <div class="bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-6 text-center">
+        <div class="text-4xl mb-2">
+         🎓
+        </div>
+        <div class="text-2xl font-bold text-purple-600 mb-1">
+         4.0
+        </div>
+        <div class="text-sm text-gray-600">
+         GPA
+        </div>
+       </div>
+       <div class="bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-6 text-center">
+        <div class="text-4xl mb-2">
+         💼
+        </div>
+        <div class="text-2xl font-bold text-blue-600 mb-1">
+         10+
+        </div>
+        <div class="text-sm text-gray-600">
+         Dự Án
+        </div>
+       </div>
+       <div class="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-6 text-center">
+        <div class="text-4xl mb-2">
+         🏆
+        </div>
+        <div class="text-2xl font-bold text-green-600 mb-1">
+         5+
+        </div>
+        <div class="text-sm text-gray-600">
+         Giải Thưởng
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Education Section -->
+    <section class="max-w-6xl mx-auto mb-16 fade-in-up stagger-3">
+     <div class="glass-card rounded-3xl p-8 sm:p-12 section-card">
+      <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-8 flex items-center gap-4"><span class="text-5xl">🎓</span> Học Vấn</h2>
+      <div class="relative pl-8 border-l-4 border-purple-300">
+       <div class="timeline-dot absolute -left-2 top-2"></div>
+       <div class="mb-8">
+        <div class="bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-6">
+         <h3 class="text-xl sm:text-2xl font-bold text-gray-900 mb-2">Đại học Nam Cần Thơ</h3>
+         <p class="text-purple-600 font-semibold text-lg mb-2">Cử nhân Công nghệ Thông tin</p>
+         <p class="text-gray-600 mb-4">2022 - 2026 (Dự kiến)</p>
+         <div class="flex flex-wrap gap-2"><span class="px-4 py-2 bg-yellow-100 text-yellow-800 rounded-xl text-sm font-semibold">🏆 Học bổng toàn phần</span> <span class="px-4 py-2 bg-green-100 text-green-800 rounded-xl text-sm font-semibold">⭐ GPA: 3.8/4.0</span> <span class="px-4 py-2 bg-blue-100 text-blue-800 rounded-xl text-sm font-semibold">📝 Luận án xuất sắc</span> <span class="px-4 py-2 bg-pink-100 text-pink-800 rounded-xl text-sm font-semibold">💬 Chủ tịch CLB</span>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Skills Section -->
+    <section class="max-w-6xl mx-auto mb-16 fade-in-up stagger-4">
+     <div class="glass-card rounded-3xl p-8 sm:p-12 section-card">
+      <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-8 flex items-center gap-4"><span class="text-5xl">💻</span> Kỹ Năng</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+       <div>
+        <h3 class="text-xl font-bold text-gray-800 mb-6">Ngôn Ngữ &amp; Framework</h3>
+        <div class="space-y-6">
+         <div>
+          <div class="flex justify-between mb-2"><span class="font-semibold text-gray-700">C# / ASP.NET Core</span> <span class="text-purple-600 font-semibold">85%</span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+           <div class="skill-bar" style="width: 85%;"></div>
+          </div>
+         </div>
+         <div>
+          <div class="flex justify-between mb-2"><span class="font-semibold text-gray-700">SQL Server</span> <span class="text-purple-600 font-semibold">80%</span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+           <div class="skill-bar" style="width: 80%;"></div>
+          </div>
+         </div>
+         <div>
+          <div class="flex justify-between mb-2"><span class="font-semibold text-gray-700">HTML/CSS/JavaScript</span> <span class="text-purple-600 font-semibold">75%</span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+           <div class="skill-bar" style="width: 75%;"></div>
+          </div>
+         </div>
+        </div>
+       </div>
+       <div>
+        <h3 class="text-xl font-bold text-gray-800 mb-6">Công Cụ &amp; Khác</h3>
+        <div class="space-y-6">
+         <div>
+          <div class="flex justify-between mb-2"><span class="font-semibold text-gray-700">Git &amp; GitHub</span> <span class="text-purple-600 font-semibold">70%</span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+           <div class="skill-bar" style="width: 70%;"></div>
+          </div>
+         </div>
+         <div>
+          <div class="flex justify-between mb-2"><span class="font-semibold text-gray-700">MVC Pattern</span> <span class="text-purple-600 font-semibold">80%</span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+           <div class="skill-bar" style="width: 80%;"></div>
+          </div>
+         </div>
+         <div>
+          <div class="flex justify-between mb-2"><span class="font-semibold text-gray-700">RESTful API</span> <span class="text-purple-600 font-semibold">75%</span>
+          </div>
+          <div class="w-full bg-gray-200 rounded-full h-2">
+           <div class="skill-bar" style="width: 75%;"></div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Projects Section -->
+    <section class="max-w-6xl mx-auto mb-16 fade-in-up stagger-5">
+     <div class="glass-card rounded-3xl p-8 sm:p-12">
+      <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-8 flex items-center gap-4"><span class="text-5xl">🚀</span> Dự Án Nổi Bật</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+       <div class="project-card bg-gradient-to-br from-purple-50 to-pink-50 rounded-2xl p-6 border-2 border-purple-100">
+        <div class="text-4xl mb-4">
+         🌐
+        </div>
+        <h3 class="text-xl font-bold text-gray-900 mb-2">E-Commerce Website</h3>
+        <p class="text-gray-600 mb-4 text-sm">Website bán hàng với ASP.NET Core MVC, SQL Server, và Ajax</p>
+        <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-purple-200 text-purple-800 rounded-lg text-xs font-semibold">ASP.NET</span> <span class="px-3 py-1 bg-blue-200 text-blue-800 rounded-lg text-xs font-semibold">SQL</span>
+        </div>
+       </div>
+       <div class="project-card bg-gradient-to-br from-blue-50 to-cyan-50 rounded-2xl p-6 border-2 border-blue-100">
+        <div class="text-4xl mb-4">
+         📱
+        </div>
+        <h3 class="text-xl font-bold text-gray-900 mb-2">Management System</h3>
+        <p class="text-gray-600 mb-4 text-sm">Hệ thống quản lý với WinForms và SQL Server</p>
+        <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-blue-200 text-blue-800 rounded-lg text-xs font-semibold">C#</span> <span class="px-3 py-1 bg-green-200 text-green-800 rounded-lg text-xs font-semibold">WinForms</span>
+        </div>
+       </div>
+       <div class="project-card bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-6 border-2 border-green-100">
+        <div class="text-4xl mb-4">
+         🔐
+        </div>
+        <h3 class="text-xl font-bold text-gray-900 mb-2">REST API Backend</h3>
+        <p class="text-gray-600 mb-4 text-sm">RESTful API với authentication và authorization</p>
+        <div class="flex flex-wrap gap-2"><span class="px-3 py-1 bg-green-200 text-green-800 rounded-lg text-xs font-semibold">API</span> <span class="px-3 py-1 bg-yellow-200 text-yellow-800 rounded-lg text-xs font-semibold">JWT</span>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Contact Section -->
+    <section id="contact" class="max-w-6xl mx-auto mb-16 fade-in-up stagger-5">
+     <div class="glass-card rounded-3xl p-8 sm:p-12">
+      <h2 class="text-3xl sm:text-4xl font-bold text-gray-900 mb-8 flex items-center gap-4"><span class="text-5xl">📬</span> Liên Hệ</h2>
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+       <div class="space-y-6">
+        <div class="flex items-center gap-4 bg-gradient-to-r from-blue-50 to-indigo-50 rounded-2xl p-5">
+         <div class="w-14 h-14 bg-blue-100 rounded-xl flex items-center justify-center flex-shrink-0">
+          <svg class="w-7 h-7 text-blue-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+          </svg>
+         </div>
+         <div>
+          <p class="text-sm text-gray-500 mb-1">Email</p><a id="display-email" href="mailto:xinchao@trangwebhay.vn" target="_blank" rel="noopener noreferrer" class="text-gray-800 font-semibold hover:text-purple-600 transition-colors">xinchao@trangwebhay.vn</a>
+         </div>
+        </div>
+        <div class="flex items-center gap-4 bg-gradient-to-r from-green-50 to-emerald-50 rounded-2xl p-5">
+         <div class="w-14 h-14 bg-green-100 rounded-xl flex items-center justify-center flex-shrink-0">
+          <svg class="w-7 h-7 text-green-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+          </svg>
+         </div>
+         <div>
+          <p class="text-sm text-gray-500 mb-1">Điện thoại</p><a id="display-phone" href="tel:+84123456789" target="_blank" rel="noopener noreferrer" class="text-gray-800 font-semibold hover:text-purple-600 transition-colors">+84 123 456 789</a>
+         </div>
+        </div>
+        <div class="flex items-center gap-4 bg-gradient-to-r from-purple-50 to-pink-50 rounded-2xl p-5">
+         <div class="w-14 h-14 bg-purple-100 rounded-xl flex items-center justify-center flex-shrink-0">
+          <svg class="w-7 h-7 text-purple-600" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          </svg>
+         </div>
+         <div>
+          <p class="text-sm text-gray-500 mb-1">Địa chỉ</p>
+          <p id="display-location" class="text-gray-800 font-semibold">Cần Thơ, Việt Nam</p>
+         </div>
+        </div>
+       </div>
+       <div>
+        <form id="contact-form" class="space-y-4">
+         <div><label for="name" class="block text-sm font-semibold text-gray-700 mb-2">Tên của bạn</label> <input type="text" id="name" class="input-field w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-purple-400 focus:outline-none" placeholder="Nhập tên...">
+         </div>
+         <div><label for="email" class="block text-sm font-semibold text-gray-700 mb-2">Email</label> <input type="email" id="email" class="input-field w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-purple-400 focus:outline-none" placeholder="your@email.com">
+         </div>
+         <div><label for="message" class="block text-sm font-semibold text-gray-700 mb-2">Tin nhắn</label> <textarea id="message" rows="4" class="input-field w-full px-4 py-3 rounded-xl border-2 border-gray-200 focus:border-purple-400 focus:outline-none resize-none" placeholder="Nội dung tin nhắn..."></textarea>
+         </div><button type="submit" class="btn-primary w-full text-white px-6 py-3 rounded-xl font-semibold text-lg"> Gửi Tin Nhắn </button>
+         <div id="form-message" class="hidden mt-4 p-4 rounded-xl"></div>
+        </form>
+       </div>
+      </div>
+     </div>
+    </section><!-- Footer -->
+    <footer class="text-center pb-8">
+     <div class="glass-card rounded-2xl p-6 max-w-2xl mx-auto">
+      <p class="text-gray-600 mb-4">Hãy kết nối với tôi trên các nền tảng:</p>
+      <div class="flex justify-center gap-4 mb-4"><a href="https://github.com" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-gradient-to-br from-gray-700 to-gray-900 rounded-xl flex items-center justify-center text-white hover:-translate-y-2 transition-all duration-300 shadow-lg">
+        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z" />
+        </svg></a> <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-gradient-to-br from-blue-600 to-blue-700 rounded-xl flex items-center justify-center text-white hover:-translate-y-2 transition-all duration-300 shadow-lg">
+        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z" />
+        </svg></a> <a href="https://twitter.com" target="_blank" rel="noopener noreferrer" class="w-12 h-12 bg-gradient-to-br from-sky-400 to-blue-500 rounded-xl flex items-center justify-center text-white hover:-translate-y-2 transition-all duration-300 shadow-lg">
+        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 24 24"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z" />
+        </svg></a>
+      </div>
+      <p class="text-gray-400 text-sm">© 2024 Lâm Minh Triết • Made with 💜 &amp; ☕</p>
+     </div>
+    </footer>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      profile_name: 'Lâm Minh Triết',
+      profile_title: 'Thực Tập Sinh C# • IT Developer',
+      profile_tagline: 'Turning ideas into elegant code solutions ✨',
+      profile_image: 'avatar.jpeg',
+      cv_link: 'https://drive.google.com/file/d/1F2RoPWrj489DsUUp_RCTvltrWTAsawTx/view?usp=sharing',
+      about_text: 'Xin chào! Tôi là sinh viên năm cuối ngành Công nghệ Thông tin tại Đại học Nam Cần Thơ với học bổng toàn phần. Với niềm đam mê mãnh liệt về công nghệ và lập trình, tôi luôn tìm kiếm cơ hội để học hỏi và phát triển kỹ năng của mình. Tôi có kinh nghiệm làm việc với ASP.NET Core, C#, và SQL Server qua các dự án thực tế.',
+      profile_email: 'xinchao@trangwebhay.vn',
+      profile_phone: '+84 123 456 789',
+      profile_location: 'Cần Thơ, Việt Nam',
+      background_color: '#667eea',
+      card_color: '#ffffff',
+      text_color: '#111827',
+      accent_color: '#764ba2',
+      button_color: '#f093fb',
+      font_family: 'Poppins',
+      font_size: 16
+    };
+
+    async function onConfigChange(config) {
+      document.getElementById('display-name').textContent = config.profile_name || defaultConfig.profile_name;
+      document.getElementById('display-title').textContent = config.profile_title || defaultConfig.profile_title;
+      document.getElementById('display-tagline').textContent = config.profile_tagline || defaultConfig.profile_tagline;
+      document.getElementById('display-about').textContent = config.about_text || defaultConfig.about_text;
+      document.getElementById('display-email').textContent = config.profile_email || defaultConfig.profile_email;
+      document.getElementById('display-email').href = `mailto:${config.profile_email || defaultConfig.profile_email}`;
+      document.getElementById('display-phone').textContent = config.profile_phone || defaultConfig.profile_phone;
+      document.getElementById('display-phone').href = `tel:${config.profile_phone || defaultConfig.profile_phone}`;
+      document.getElementById('display-location').textContent = config.profile_location || defaultConfig.profile_location;
+      
+      const profileImg = config.profile_image || defaultConfig.profile_image;
+      document.getElementById('profile-img').src = profileImg;
+      
+      const cvLink = config.cv_link || defaultConfig.cv_link;
+      document.getElementById('cv-download-btn').href = cvLink;
+
+      const fontFamily = config.font_family || defaultConfig.font_family;
+      const fontSize = config.font_size || defaultConfig.font_size;
+      
+      document.body.style.fontFamily = `${fontFamily}, sans-serif`;
+      document.getElementById('display-name').style.fontSize = `${fontSize * 3.5}px`;
+      document.getElementById('display-title').style.fontSize = `${fontSize * 1.75}px`;
+
+      const bgColor = config.background_color || defaultConfig.background_color;
+      const accentColor = config.accent_color || defaultConfig.accent_color;
+      const buttonColor = config.button_color || defaultConfig.button_color;
+      
+      const textColor = config.text_color || defaultConfig.text_color;
+      document.getElementById('display-name').style.color = textColor;
+    }
+
+    function mapToCapabilities(config) {
+      return {
+        recolorables: [
+          {
+            get: () => config.background_color || defaultConfig.background_color,
+            set: (value) => { config.background_color = value; window.elementSdk.setConfig({ background_color: value }); }
+          },
+          {
+            get: () => config.card_color || defaultConfig.card_color,
+            set: (value) => { config.card_color = value; window.elementSdk.setConfig({ card_color: value }); }
+          },
+          {
+            get: () => config.text_color || defaultConfig.text_color,
+            set: (value) => { config.text_color = value; window.elementSdk.setConfig({ text_color: value }); }
+          },
+          {
+            get: () => config.accent_color || defaultConfig.accent_color,
+            set: (value) => { config.accent_color = value; window.elementSdk.setConfig({ accent_color: value }); }
+          },
+          {
+            get: () => config.button_color || defaultConfig.button_color,
+            set: (value) => { config.button_color = value; window.elementSdk.setConfig({ button_color: value }); }
+          }
+        ],
+        borderables: [],
+        fontEditable: {
+          get: () => config.font_family || defaultConfig.font_family,
+          set: (value) => { config.font_family = value; window.elementSdk.setConfig({ font_family: value }); }
+        },
+        fontSizeable: {
+          get: () => config.font_size || defaultConfig.font_size,
+          set: (value) => { config.font_size = value; window.elementSdk.setConfig({ font_size: value }); }
+        }
+      };
+    }
+
+    function mapToEditPanelValues(config) {
+      return new Map([
+        ['profile_name', config.profile_name || defaultConfig.profile_name],
+        ['profile_title', config.profile_title || defaultConfig.profile_title],
+        ['profile_tagline', config.profile_tagline || defaultConfig.profile_tagline],
+        ['profile_image', config.profile_image || defaultConfig.profile_image],
+        ['cv_link', config.cv_link || defaultConfig.cv_link],
+        ['about_text', config.about_text || defaultConfig.about_text],
+        ['profile_email', config.profile_email || defaultConfig.profile_email],
+        ['profile_phone', config.profile_phone || defaultConfig.profile_phone],
+        ['profile_location', config.profile_location || defaultConfig.profile_location]
+      ]);
+    }
+
+    // Contact form handler
+    document.getElementById('contact-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      
+      const name = document.getElementById('name').value;
+      const email = document.getElementById('email').value;
+      const message = document.getElementById('message').value;
+      
+      const messageDiv = document.getElementById('form-message');
+      
+      if (name && email && message) {
+        messageDiv.className = 'mt-4 p-4 rounded-xl bg-green-100 text-green-800 font-semibold';
+        messageDiv.textContent = '✅ Cảm ơn bạn! Tin nhắn đã được gửi thành công.';
+        messageDiv.classList.remove('hidden');
+        
+        // Reset form
+        document.getElementById('contact-form').reset();
+        
+        // Hide message after 5 seconds
+        setTimeout(() => {
+          messageDiv.classList.add('hidden');
+        }, 5000);
+      } else {
+        messageDiv.className = 'mt-4 p-4 rounded-xl bg-red-100 text-red-800 font-semibold';
+        messageDiv.textContent = '❌ Vui lòng điền đầy đủ thông tin!';
+        messageDiv.classList.remove('hidden');
+      }
+    });
+
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    }
+    onConfigChange(defaultConfig);
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c66fc77a08e3fdb',t:'MTc2OTgzOTIwMC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
